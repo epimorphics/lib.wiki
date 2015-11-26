@@ -46,3 +46,6 @@ and then rendered into SPARQL text.
     * [GeoQuery for ASQ](https://github.com/epimorphics/lib/wiki/GeoQuery-for-Abstract-Sparql-Query) 
     Abstract GeoQuery objects for rendering into Abstract Sparql Queries.
 
+
+    * [text search for abstract sparql queries](https://github.com/epimorphics/lib/wiki/abstract-sparql-query-text-search)
+
