@@ -37,8 +37,7 @@ Set of JAX-RS bindings for read/write of RDF when using Jersey.  This does mean 
 
 
    * [geo](https://github.com/epimorphics/lib/tree/master/src/main/java/com/epimorphics/geo)
-Support for geolocations including parsing/formating OS Grid References and converting to from lat/log (in WGS84 as well as OSGB36) 
-https://github.com/epimorphics/lib/wiki/Abstract-Sparql-Query
+Support for geolocations including parsing/formating OS Grid References and converting to from lat/log (in WGS84 as well as OSGB36)
 
 
     * [Abstract Sparql Query](https://github.com/epimorphics/lib/Abstract-Sparql-Query)
