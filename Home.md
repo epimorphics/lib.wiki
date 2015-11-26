@@ -43,3 +43,6 @@ Support for geolocations including parsing/formating OS Grid References and conv
 for an abstract SPQRAL query object that can be manipulated
 and then rendered into SPARQL text.
 
+    * [GeoQuery for ASQ](https://github.com/epimorphics/lib/wiki/GeoQuery-for-Abstract-Sparql-Query) 
+    Abstract GeoQuery objects for rendering into Abstract Sparql Queries.
+
