@@ -84,3 +84,40 @@ the BuildTest is constructed.
 which implement withinBox and withinCircle queres by
 using Jena Spatial ("ByIndex") or by using SPARQL
 filter expressions ("BySparql").
+
+There are two classes directly implementing the geoquery
+classes in a way that allows them to be configured eg
+using appbase's configuration files.
+
+# com.epimorphics.sparql.geo.GeoTransformBySparqlFilter
+
+Impements the withinCircle geoquery transform. It can be 
+configured with setters
+
+    setNorthingVar(String name) -- the name of the variable bound to the north/south
+    or up/down value 
+
+    setEastingVar(String name) -- the name of the variable bound to the east/west
+    or left/right value
+
+    setNorthingProp(String URI) -- the URI of the property of ?id that is used to
+    find the north/south value
+
+    setEastingProp(String URI) -- the URI ofd the property of ?id that is used to
+    find the east/west value
+
+    setDistanceVar(String name) -- the name of the variable bound to the distance
+    between the ?id and the radius specified in the geoquery.
+
+
+
+
+
+
+
+
+
+
+
+
+
