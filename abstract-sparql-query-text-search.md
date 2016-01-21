@@ -1,41 +1,54 @@
 # text search api proposal -- draft
 
-`AbstractSparqlQuery` allows injection of text queries,
-ie searches for text that are based on non-SPARQL indexes.
+`QueryShape` allows injection of text queries,
+ie searches for text that may be based on non-SPARQL indexes.
 
-These operations are supposed to be compatible with the
-text-search options in the DSAPI.
+### TextQuery
 
-### `Q.addSearch(Var v, String s)`
+TextQuery objects specify the variable that they bind when
+doing a search, the RDF property that corresponds to the
+field being searched, and the search string. 
 
->    Generate SPARQL that binds v to all the items that
->    have a literal value of some property that matches
->    the string s, where "matches" means roughly "appears
->    as a word in". The details of the meaning of matches
->    depend on the choice of implementation of the text
->    search.
+### `QueryShape.setTextQuery(TextQuery tq)`
 
->    "some property" means "one of a known set of properties",
->    again, chosen by the implementation of the underlying
->    text match.
+Saves the text query `tq` in this `QueryShape`.
+When the `QueryShape` is converted into a SPARQL
+query, `tq` will be translated into appropriate
+SPARQL implementing that query.
 
-### `Q.addSearch(Var v, Property p, String s)`
+### `ListQueryBuilder.textQuery(TextQuery tq)`
 
->     Generate SPARQL that binds v to all the items with
->     p-value some text literal `l` such that `s` matches `l`.
->     (This is the same as `search(v, s)` restricted to that
->     single named property.)
+ListQueryBuilders now support the setting of text
+queries which apply to any generated query for
+the list.
 
-### `Q.addSearchThrough(Var v, Property p, String s)`
+### `QueryShape` text transforms
 
->     Generate SPARQL that binds `v` to all the items
->     with a `p`-value of some resource `R` such that
->     `s` matches some literal value of `R`.
+The transformation from `TextQuery` to SPARQL is mediated by
+a `Transform`. Two text transforms are available
 
-### `Q.addSearchThrough(Var v, Property p, Property q, String s)`
+    > com.epimorphics.sparql.text.ByJenaText
+    > com.epimorphics.sparql.text.BySparql
+   
+The first translates into a use of the jena text API,
+the second into SPARQL regex filters (for small datasets
+and experiments only).
 
->     As per `searchThrough(Var, Property, String)` except
->     that only the `q`-value of `R` is searched.
+Transforms can be set on a `QueryShape` using
+
+    > queryShape.getTransforms().add(transform)
+
+When applied from a SPAI2 API, 
+
+    search =  com.epimorphics.sparql.text.ByJenaText
+    apptransforms = com.epimorphics.simpleAPI.queryTransforms.AppTransforms
+    apptransforms.include = $search
+
+
+
+
+
+
 
 ## RESTRICTIONS (to be considered). 
 
