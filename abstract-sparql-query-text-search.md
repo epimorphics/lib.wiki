@@ -46,12 +46,6 @@ like:
     apptransforms.include = $search
 
 
-
-
-
-
-
-
 ## RESTRICTIONS (to be considered). 
 
 Only one search query is allowed. (In practice
@@ -63,10 +57,3 @@ in Jena 3.*.)
 
 Making sure in the implementation that we don't fetch
 the p-value of any resource more than once.
-
-## TODO 
-
-How to specify alternative back ends. We should
-have at least a text:query back end available. Is
-it worth having any more eg one that just uses
-regexps to show willing?
