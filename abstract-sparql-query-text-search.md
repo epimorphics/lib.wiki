@@ -27,22 +27,24 @@ the list.
 The transformation from `TextQuery` to SPARQL is mediated by
 a `Transform`. Two text transforms are available
 
-    > com.epimorphics.sparql.text.ByJenaText
-    > com.epimorphics.sparql.text.BySparql
+    com.epimorphics.sparql.text.ByJenaText
+    com.epimorphics.sparql.text.BySparql
    
 The first translates into a use of the jena text API,
 the second into SPARQL regex filters (for small datasets
 and experiments only).
 
-Transforms can be set on a `QueryShape` using
+In code, transforms can be set on a `QueryShape` using
 
-    > queryShape.getTransforms().add(transform)
+    queryShape.getTransforms().add(transform)
 
-When applied from a SPAI2 API, 
+When applied from a SPAI2 API, a .conf will contain declarations
+like: 
 
-    search =  com.epimorphics.sparql.text.ByJenaText
+    search = com.epimorphics.sparql.text.ByJenaText
     apptransforms = com.epimorphics.simpleAPI.queryTransforms.AppTransforms
     apptransforms.include = $search
+
 
 
 
